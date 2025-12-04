@@ -1,0 +1,15 @@
+<aside class="app-sidebar">
+  <nav>
+    <ul>
+      <li><a routerLink="/">Home</a></li>
+      <li><a routerLink="/mfe1">MFE1</a></li>
+    </ul>
+  </nav>
+
+  <div class="state-card">
+    <h4>{{ greeting() }}</h4>
+    <p>Counter: {{ counter() }}</p>
+    <p>Theme: {{ theme() }}</p>
+    <button (click)="inc()">Incrementar</button>
+  </div>
+</aside>
