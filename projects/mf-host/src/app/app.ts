@@ -1,9 +1,9 @@
 import { Component, EnvironmentInjector, inject, signal } from '@angular/core';
 import { setupStateEffects } from '@shared/state';
 import { RouterOutlet } from '@angular/router';
-import { BodyComponent } from './ui/layout/body/body';
-import { HeaderComponent } from './ui/layout/header/header';
-import { SidebarComponent } from './ui/layout/sidebar/sidebar';
+import { BodyComponent } from './presentation/shared/layout/body/body';
+import { HeaderComponent } from './presentation/shared/layout/header/header';
+import { SidebarComponent } from './presentation/shared/layout/sidebar/sidebar';
 
 @Component({
   selector: 'app-root',

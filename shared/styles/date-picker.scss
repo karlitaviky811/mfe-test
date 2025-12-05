@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.datepicker-overrides((
+    toggle-icon-color: #696D6F,
+    calendar-navigation-button-icon-color: #696D6F,
+    calendar-period-button-icon-color: #696D6F,
+    calendar-container-background-color: #FAFAFA,
+    calendar-container-elevation-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2),
+    calendar-date-in-range-state-background-color: #E9E9E9,
+
+  ));
+}

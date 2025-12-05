@@ -1,0 +1,21 @@
+@use '@angular/material' as mat;
+
+html{
+    @include mat.button-overrides((
+        filled-container-color: #E42313,
+        filled-container-height: 56px,
+        filled-horizontal-padding: 10px,
+        filled-icon-spacing: 8px,
+
+        outlined-label-text-color: #E42313,
+        outlined-outline-width: 1px,
+        outlined-outline-color: #E42313,
+        outlined-container-height: 56px,
+
+        text-label-text-size: 16px,
+        text-label-text-weight: 500,
+
+        
+    ));
+}
+

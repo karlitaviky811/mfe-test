@@ -16,7 +16,9 @@
     "module": "preserve",
     "baseUrl": ".",
     "paths": {
-      "@shared/state": ["shared/state/index.ts"]
+      "@shared/state": [
+        "shared/state/index.ts"
+      ],
     }
   },
   "angularCompilerOptions": {

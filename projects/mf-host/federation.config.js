@@ -4,8 +4,9 @@ module.exports = withNativeFederation({
   name: 'mf-host',
   shared: {
     ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+      '@angular/common/http': { singleton: true, strictVersion: true, requiredVersion: 'auto' },
+      '@shared/state': { singleton: true, requiredVersion: 'auto' },  
   },
-  '@shared/state': { singleton: true, requiredVersion: 'auto' },
   skip: [
     'rxjs/ajax',
     'rxjs/fetch',

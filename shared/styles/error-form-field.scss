@@ -1,0 +1,17 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.form-field-overrides((
+    outlined-error-focus-outline-color: #FF4965,
+    outlined-error-hover-outline-color: #FF4965,
+    error-text-color: #FF4965,
+    outlined-error-outline-color: #FF4965,
+
+  ));
+
+  & .mat-mdc-form-field-error {
+      width: max-content;
+      display: block;
+      font-size: 12px;
+  }
+}

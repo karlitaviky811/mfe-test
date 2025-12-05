@@ -1,12 +1,12 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { AfterViewInit, Component, ViewChild, ViewContainerRef, EnvironmentInjector, inject, Type } from '@angular/core';
 import { setUser, increment as inc } from '@shared/state';
+import { RouterModule } from '@angular/router';
 
-// ...existing code...
 @Component({
     selector: 'app-body',
     standalone: true,
-    imports: [],
+    imports: [RouterModule],
     templateUrl: './body.html',
     styleUrl: './body.scss',
 })
