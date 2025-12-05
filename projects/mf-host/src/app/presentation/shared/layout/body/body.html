@@ -1,9 +1,14 @@
-<main class="body" style="display:flex;">
-    <!--div class="card">
-        <ng-container #bodyHost></ng-container>
-    </div>
-    <div class="card">
-        <ng-container #bodyHost1></ng-container>
-    </div-->
-      <router-outlet></router-outlet>
+<main class="body" style="display:flex; flex-direction:column; gap:16px;">
+  <div style="display:flex; gap:16px;">
+    <a class="card" routerLink="/mfe1">
+      <h3>Gestión de canales</h3>
+    </a>
+
+    <a class="card" routerLink="/mfe-user">
+      <h3>Administración de usuarios</h3>
+    </a>
+  </div>
+
+  <!-- aquí se dibujan los MFEs -->
+  <router-outlet></router-outlet>
 </main>
