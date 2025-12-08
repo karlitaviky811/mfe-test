@@ -1,15 +1,23 @@
-.container {
-  display: grid;
-  grid-template-columns: 328px calc(100vw - 328px);
-  grid-template-rows: 72px 1fr;
-  min-height: 100vh;
-  grid-template-areas: "header header"
-                       "sidebar body";
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
+.container {
+  --padding-container-main: 32px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--header-height) 1fr;
+  grid-template-areas:
+    "sidebar body";
+  overflow-x: hidden;
+}
 
 .container app-header {
   grid-area: header;
+  width: 100%;
+  
 }
 
 
@@ -20,4 +28,21 @@
 
 .container app-body {
   grid-area: body;
+}
+
+.main-content {
+  margin: 16px var(--padding-container-main)  var(--padding-container-main) var(--padding-container-main);
+  overflow-x: hidden;
+}
+
+.main-content.expanded {
+  --sidebar-width: 328px;
+  width: calc(100vw - var(--sidebar-width));
+  overflow-x: hidden;
+}
+
+.main-content.collapsed {
+  --sidebar-width: 88px;
+  width: calc(100vw - var(--sidebar-width));
+  overflow-x: hidden;
 }

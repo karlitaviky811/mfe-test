@@ -1,20 +1,28 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
+import { BodyComponent } from './presentation/shared/layout/body/body';
 
 export const routes: Routes = [
-    {
+  {
     path: 'mfe1',
     loadComponent: () =>
       loadRemoteModule('mfe1', './HelloComponent').then(m => m.HelloComponent),
   },
   {
     path: 'mfe-user',
-    loadComponent: () =>
-      loadRemoteModule('mfe-user', './Component').then(m => m.App), // usa el export App
+    data: { breadcrumb: 'Originación de solicitudes', parent: '/home' },
+    children: [{
+      path: '',
+      data: { breadcrumb: 'Administrar de usuarios', parent: '/home' },
+      loadComponent: () =>
+        loadRemoteModule('mfe-user', './UserAdministrationComponent').then(m => m.UserAdministrationComponent), // usa el export App
+    }
+
+    ],
   },
   {
-    path: '',
-    redirectTo: 'mfe1',
-    pathMatch: 'full',
+    path: 'home',
+    data: { breadcrumb: 'Originación de solicitudes' },
+    component: BodyComponent
   },
 ];

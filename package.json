@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:all": "concurrently \"ng serve mf-host\" \"ng serve mfe1\" \"ng serve mfe-user\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

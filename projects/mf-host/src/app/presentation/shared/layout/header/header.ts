@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, WritableSignal } from '@angular/core';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { DomSanitizer } from '@angular/platform-browser';
+import { SideBarAnimationState } from '../../../core/menu/sidebar-animation-state';
 
 @Component({
   selector: 'app-header',
@@ -11,6 +12,8 @@ import { DomSanitizer } from '@angular/platform-browser';
   styleUrl: './header.scss',
 })
 export class HeaderComponent {
+  sideBarAnimationState = inject(SideBarAnimationState)
+  isExpanded: WritableSignal<boolean> = this.sideBarAnimationState.isExpanded;
   constructor(
     private matIconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer
@@ -25,15 +28,15 @@ export class HeaderComponent {
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/logo.svg')
     );
 
-     this.matIconRegistry.addSvgIcon(
+    this.matIconRegistry.addSvgIcon(
       'notifications',
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/notifications.svg')
     );
-     this.matIconRegistry.addSvgIcon(
+    this.matIconRegistry.addSvgIcon(
       'profile',
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/profile.svg')
     );
-     this.matIconRegistry.addSvgIcon(
+    this.matIconRegistry.addSvgIcon(
       'logout',
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/logout.svg')
     );
@@ -45,10 +48,8 @@ export class HeaderComponent {
   }
 
   public toggleSidebav(): void {
-    console.log('Toggle Sidebar');
+      this.sideBarAnimationState.toggleExpanded();
   }
 
-  public isExpanded(): boolean {
-    return true;
-  }
+
 }

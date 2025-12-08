@@ -233,7 +233,7 @@
 						"target": "mfe-user:serve-original:development",
 						"rebuildDelay": 500,
 						"dev": true,
-						"cacheExternalArtifacts": false,
+						"cacheExternalArtifacts": true,
 						"port": 4202
 					}
 				},
@@ -295,7 +295,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4200
+						"port": 4202
 					}
 				}
 			}

@@ -1,0 +1,12 @@
+<div class="card" routerLinkActive="active" [class]="cardItem().active? 'card-active' : 'card-inactive'"
+    [routerLink]="cardItem().link">
+    <div>
+        <span class="title">{{cardItem().title}}</span>
+    </div>
+    <div>
+        <span>{{cardItem().description}}</span>
+    </div>
+    <div>
+        <img [src]="cardItem().icon" alt="{{cardItem().title}} icon" />
+    </div>
+</div>

@@ -1,8 +1,22 @@
+span {
+  color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+  padding: 0px 24px 0px 0px;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
 
-.card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-  padding: 16px;
+
+app-card-menu {
+  height: 243px;
+}
+
+.body-title {
+  color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
+
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
 }

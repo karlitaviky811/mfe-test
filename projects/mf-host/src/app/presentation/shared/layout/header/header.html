@@ -1,22 +1,24 @@
 <header class="app-header">
-  <div>
-     <mat-icon svgIcon="logo" class="logo"></mat-icon>
-  </div>
+
+  <button class="button-menu" (click)="toggleSidebav()">
+    <mat-icon svgIcon="logo" class="logo"></mat-icon>
+  </button>
+
   <div class="title">
-     <mat-icon svgIcon="credix-logo" class="logo" style="height: 72px; width: 125px;"></mat-icon>
+    <mat-icon svgIcon="credix-logo" class="logo" style="height: 72px; width: 125px;"></mat-icon>
   </div>
 
   <div style="display: flex;gap: 24px;">
     <div>
-          <mat-icon svgIcon="notifications" class="logo"></mat-icon>
+      <mat-icon svgIcon="notifications" class="logo"></mat-icon>
     </div>
 
     <div>
-           <mat-icon svgIcon="profile" class="logo"></mat-icon>
+      <mat-icon svgIcon="profile" class="logo"></mat-icon>
     </div>
 
     <div>
-        <mat-icon svgIcon="logout" class="logo"></mat-icon>
+      <mat-icon svgIcon="logout" class="logo"></mat-icon>
     </div>
   </div>
 </header>

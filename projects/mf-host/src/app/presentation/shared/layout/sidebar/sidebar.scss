@@ -1,16 +1,49 @@
-.app-sidebar {
-  width: 328px;
-  border-right: 1px solid #e5e5e5;
+nav{
+  --width-expanded:328px;
+  --width-collapsed:88px;
+  --padding-expanded: 16px;
+  --padding-collapsed: 16px 15px 16px 16px;
+  --color:#FFFFFF;
+  --border-expanded: 2px solid hsl(0, 0%, 91%);
+  --border-collapsed: 1px solid #E9E9E9;
+  --color-scrollbar: #E9E9E9;
+  --header-height: 72px;
+  background-color: var(--color);
+  top: 72px;
+  left: 0px;
+  height: auto;
+  min-height: calc(100vh - var(--header-height, 72px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.6s ease-in-out;
+  overflow-y: scroll;
+  box-sizing: border-box;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    background-color: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-scrollbar);
+  }
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+}
+
+.expanded {
+  width: var(--width-expanded);
+  padding: var(--padding-expanded);
+  border-right: var(--border-expanded);
   height: 100%;
+
 }
 
-.app-sidebar ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.app-sidebar a {
-  color: #333;
-  text-decoration: none;
+.collapsed {
+  width: var(--width-collapsed);
+  padding: var(--padding-collapsed);
+  border-right: var(--border-collapsed);
+  height: 100%;
 }

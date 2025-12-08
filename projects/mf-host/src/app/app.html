@@ -1,5 +1,8 @@
+<app-header></app-header>
 <section class="container">
-  <app-header></app-header>
   <app-sidebar></app-sidebar>
-  <app-body></app-body>
+  <div class="main-content" [class]="isExpanded() ? 'expanded' : 'collapsed'">
+    <router-outlet></router-outlet>
+  </div>
+
 </section>

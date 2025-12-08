@@ -1,4 +1,4 @@
-<aside class="app-sidebar">
+<!--aside class="app-sidebar">
   <nav style="padding: 16px;">
     <a class="card" routerLink="/mfe1">
       <h3>Orginación de Solicitudes</h3>
@@ -21,4 +21,10 @@
     <p>Theme: {{ theme() }}</p>
     <button (click)="inc()">Incrementar</button>
   </div>
-</aside>
+</aside-->
+
+<nav [class]="isExpanded() ? 'expanded' : 'collapsed'">
+  @for (menuItem of menuData; track $index) {
+    <app-button-siderbar [menuItem]="menuItem" ></app-button-siderbar>
+  }
+</nav>
