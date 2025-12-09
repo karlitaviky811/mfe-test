@@ -1,8 +1,30 @@
-html,
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+@include mat.theme((
+  color: (
+    theme-type: light,
+    primary: mat.$blue-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  typography: Heebo,
+  density: 0,
+));
+
+@include mat.theme-overrides((
+  primary:#3E3E3E,
+));
+
 body {
   margin: 0;
   padding: 0;
   background-color: #FFFFFF;
 }
 
-*{margin: 0px; font-family: 'Heebo', sans-serif; padding: 0px; box-sizing: border-box; }
+* {
+  margin: 0px;
+  font-family: 'Heebo', sans-serif;
+  padding: 0px;
+  box-sizing: border-box;
+}

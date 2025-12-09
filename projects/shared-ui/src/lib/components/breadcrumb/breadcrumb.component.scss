@@ -1,0 +1,30 @@
+.shared-breadcrumb {
+  --breadcrumb-color: #3e3e3e;
+  --breadcrumb-font-size: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: var(--breadcrumb-font-size);
+  color: var(--breadcrumb-color);
+  font-weight: 400;
+}
+
+.shared-breadcrumb__parent {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.shared-breadcrumb__separator {
+  font-weight: 700;
+}
+
+.shared-breadcrumb__current {
+  font-weight: 400;
+}

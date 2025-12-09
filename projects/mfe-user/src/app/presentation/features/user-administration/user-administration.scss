@@ -6,3 +6,20 @@
   font-weight: 700;
   line-height: normal;
 }
+
+button {
+  height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--rojo-e-42313, #E42313);
+  color: var(--blanco-ffffff, #FFFFFF);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: var(--rojo-e-42313, #E42313);
+  }
+}

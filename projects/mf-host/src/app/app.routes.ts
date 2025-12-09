@@ -10,10 +10,10 @@ export const routes: Routes = [
   },
   {
     path: 'mfe-user',
-    data: { breadcrumb: 'Originación de solicitudes', parent: '/home' },
+    data: { breadcrumb: 'Originación de solicitudes', parent: '/home',  parentUrl: '/home' },
     children: [{
       path: '',
-      data: { breadcrumb: 'Administrar de usuarios', parent: '/home' },
+      data: { breadcrumb: 'Administrar de usuarios', parent: '/home',  parentUrl: '/home' },
       loadComponent: () =>
         loadRemoteModule('mfe-user', './UserAdministrationComponent').then(m => m.UserAdministrationComponent), // usa el export App
     }

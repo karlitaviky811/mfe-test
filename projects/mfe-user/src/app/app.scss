@@ -1,16 +1,3 @@
-@use '@angular/material/theming' as mat;
-
-@include mat.core();
-
-$primary: mat.define-palette(mat.$indigo-palette);
-$theme: mat.define-light-theme((
-  color: (primary: $primary),
-  typography: mat.define-typography-config($font-family: 'Heebo, sans-serif'),
-  density: 0,
-));
-
-@include mat.all-component-themes($theme);
-@include mat.all-component-colors($theme);
 
 html,
 body {

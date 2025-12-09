@@ -47,7 +47,7 @@ export class BodyComponent implements AfterViewInit {
         }
     ];
     async ngAfterViewInit() {
-        setUser({ id: 'host', name: 'Ñao' });
+        /*setUser({ id: 'host', name: 'Ñao' });
         inc();
 
         // Cargar MFE1
@@ -73,6 +73,7 @@ export class BodyComponent implements AfterViewInit {
         } catch (e) {
             console.warn('mfe-user no disponible:', e);
         }
+            */
     }
 
 

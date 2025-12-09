@@ -8,7 +8,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
   selector: 'app-button-siderbar',
   imports: [
-    MatIcon,
     RouterLink,
     RouterLinkActive],
   templateUrl: './button-siderbar.html',

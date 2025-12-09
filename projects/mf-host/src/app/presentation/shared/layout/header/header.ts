@@ -1,13 +1,12 @@
 import { Component, inject, WritableSignal } from '@angular/core';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { DomSanitizer } from '@angular/platform-browser';
 import { SideBarAnimationState } from '../../../core/menu/sidebar-animation-state';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [MatIconModule, MatButtonModule],
+  imports: [MatIconModule],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })

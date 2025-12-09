@@ -17,7 +17,7 @@ body {
 .container app-header {
   grid-area: header;
   width: 100%;
-  
+
 }
 
 
@@ -31,14 +31,15 @@ body {
 }
 
 .main-content {
-  margin: 16px var(--padding-container-main)  var(--padding-container-main) var(--padding-container-main);
   overflow-x: hidden;
+  padding: 32px;
 }
 
 .main-content.expanded {
   --sidebar-width: 328px;
   width: calc(100vw - var(--sidebar-width));
   overflow-x: hidden;
+  padding: 32px;
 }
 
 .main-content.collapsed {

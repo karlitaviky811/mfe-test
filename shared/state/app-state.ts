@@ -1,4 +1,4 @@
-import { computed, effect, signal, EnvironmentInjector, runInInjectionContext } from '@angular/core';
+import { computed, effect, EnvironmentInjector, runInInjectionContext, signal } from '@angular/core';
 
 export type User = { id: string; name: string };
 export type Theme = 'light' | 'dark';
@@ -18,17 +18,33 @@ export function setupStateEffects(injector: EnvironmentInjector) {
       try {
         localStorage.setItem('theme', _theme());
       } catch {
+        // ignore storage issues
       }
     });
+
     try {
       const persisted = localStorage.getItem('theme') as Theme | null;
-      if (persisted) _theme.set(persisted);
+      if (persisted) {
+        _theme.set(persisted);
+      }
     } catch {
+      // ignore storage issues
     }
   });
 }
 
-export function setUser(u: User | null) { _user.set(u); }
-export function setTheme(t: Theme) { _theme.set(t); }
-export function increment(by = 1) { _counter.update(v => v + by); }
-export function resetCounter() { _counter.set(0); }
+export function setUser(u: User | null) {
+  _user.set(u);
+}
+
+export function setTheme(t: Theme) {
+  _theme.set(t);
+}
+
+export function increment(by = 1) {
+  _counter.update(value => value + by);
+}
+
+export function resetCounter() {
+  _counter.set(0);
+}
