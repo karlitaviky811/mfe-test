@@ -57,6 +57,7 @@
 							}
 						],
 						"styles": [
+							"projects/global-material-theme.scss",
 							"projects/mf-host/src/styles.scss"
 						],
 						"polyfills": [
@@ -155,6 +156,7 @@
 							}
 						],
 						"styles": [
+							"projects/global-material-theme.scss",
 							"projects/mfe1/src/styles.scss"
 						],
 						"polyfills": [
@@ -253,6 +255,7 @@
 							}
 						],
 						"styles": [
+							"projects/global-material-theme.scss",
 							"projects/mfe-user/src/styles.scss"
 						],
 						"polyfills": [

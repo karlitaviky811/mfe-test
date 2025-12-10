@@ -1,17 +1,21 @@
 import { CommonModule } from '@angular/common';
 import {
+  AfterContentInit,
   ChangeDetectionStrategy,
   Component,
+  ContentChildren,
   Input,
   OnChanges,
+  QueryList,
   SimpleChanges,
+  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 
 export interface SharedTableColumn<T extends Record<string, unknown> = Record<string, unknown>> {
-  key: keyof T | string;
+  key:  string;
   header: string;
   align?: 'start' | 'center' | 'end';
   width?: string;
@@ -27,8 +31,7 @@ export interface SharedTableColumn<T extends Record<string, unknown> = Record<st
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SharedTableComponent<T extends Record<string, unknown> = Record<string, unknown>>
-  implements OnChanges
-{
+  implements OnChanges, AfterContentInit {
   @Input({ required: true }) columns: ReadonlyArray<SharedTableColumn<T>> = [];
   @Input({ required: true }) data: ReadonlyArray<T> = [];
   @Input() caption?: string;
@@ -36,6 +39,8 @@ export class SharedTableComponent<T extends Record<string, unknown> = Record<str
   @Input() showPaginator = true;
   @Input() pageSize = 10;
   @Input() pageSizeOptions: ReadonlyArray<number> = [5, 10, 20];
+  @ContentChildren(TemplateRef) cellTemplatesQuery!: QueryList<TemplateRef<any>>;
+  cellTemplates: { [key: string]: TemplateRef<any> } = {};
 
   readonly dataSource = new MatTableDataSource<T>();
   displayedColumns: string[] = [];
@@ -53,6 +58,20 @@ export class SharedTableComponent<T extends Record<string, unknown> = Record<str
       this.dataSource.data = this.data.slice();
     }
   }
+
+  ngAfterContentInit() {
+  this.cellTemplatesQuery.forEach((tpl: any) => {
+    console.log(tpl);
+    const attrs = tpl._declarationTContainer?.mergedAttrs;
+    if (attrs) {
+      const idx = attrs.indexOf('cellTemplate');
+      if (idx !== -1 && attrs.length > idx + 1) {
+        const key = attrs[idx + 1];
+        this.cellTemplates[key] = tpl;
+      }
+    }
+  });
+}
 
   getCellValue(column: SharedTableColumn<T>, row: T, index: number): unknown {
     if (column.cell) {

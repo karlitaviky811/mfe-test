@@ -1,25 +1,63 @@
 .body-title {
   color: var(--gris-oscuro-3-e-3-e-3-e, #3E3E3E);
-
+  margin-top: 9px;
   font-size: 40px;
   font-style: normal;
   font-weight: 700;
   line-height: normal;
 }
 
-button {
-  height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: none;
-  background-color: var(--rojo-e-42313, #E42313);
-  color: var(--blanco-ffffff, #FFFFFF);
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease-in-out;
 
-  &:hover {
-    background-color: var(--rojo-e-42313, #E42313);
+.user-admin-toolbar {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  &__input {
+    margin-bottom: 0;
+    width: 328px;
+    border-color: #696D6F;
+    border-radius: 4px 4px 0 0;
   }
+
+  &__button {
+    height: 56px;
+    width: 215px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 16px;
+    transition: background-color 0.3s ease-in-out;
+
+    &--primary {
+      background-color: var(--rojo-e-42313, #E42313);
+      color: var(--blanco-ffffff, #fff);
+
+      &:hover {
+        background-color: #c41c10;
+      }
+    }
+  }
+}
+
+.user-admin-toolbar__button-icon {
+  margin-right: 8px;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+  /* Use !important with caution */
+}
+
+.example-margin {
+  color: green;
 }

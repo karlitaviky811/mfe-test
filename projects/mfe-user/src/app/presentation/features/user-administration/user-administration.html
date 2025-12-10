@@ -1,10 +1,18 @@
 <shared-breadcrumb (parentNavigate)="navigateTo($event)"></shared-breadcrumb>
 <span class="body-title">Administrar Usuarios</span>
-<div class="d-flex gap-16 mb-16">
-
-    <input matInput placeholder="Ex. Pizza" value="Sushi">
-
-    <button matButton>Agregar Usuario</button>
+<div class="user-admin-toolbar">
+    <mat-form-field appearance="outline" class="user-admin-toolbar__input" style="margin-bottom: -1.25em">
+        <mat-label>Buscar</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input matInput placeholder="Ejemplo">
+    </mat-form-field>
+    <button class="user-admin-toolbar__button user-admin-toolbar__button--primary">
+        <mat-icon class="user-admin-toolbar__button-icon">add</mat-icon>
+        <span>Agregar Usuario</span>
+    </button>
 </div>
-
-<shared-table [columns]="columns" [data]="data" [caption]="caption" [emptyState]="emptyState"></shared-table>
+<shared-table [columns]="columns" [data]="data" [caption]="caption" [emptyState]="emptyState">
+    <ng-template cellTemplate="status" let-row>
+        <mat-slide-toggle class="example-margin" [checked]="row.status ? true : false"></mat-slide-toggle>
+    </ng-template>
+</shared-table>

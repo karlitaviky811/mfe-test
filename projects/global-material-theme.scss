@@ -1,0 +1,38 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+@include mat.theme((
+  color: (
+    theme-type: light,
+    primary: mat.$blue-palette,
+    tertiary: mat.$blue-palette,
+  ),
+  typography: Heebo,
+  density: 0,
+));
+
+@include mat.theme-overrides((
+  primary:  #E42313,
+));
+
+html {
+  @include mat.table-overrides((
+    background-color: #FFFFFF,
+    row-item-outline-color: #E9E9E9,
+    header-headline-color: #3e3e3e,
+    row-item-label-text-color: #696D6F,
+    row-item-outline-width: 1px,
+    header-headline-size: 16px,
+    header-headline-weight: 700,
+    row-item-label-text-size: 16px,
+    row-item-label-text-weight: 400,
+    header-container-height: 56px,
+    row-item-container-height: 56px,
+  ));
+}
+
+.mdc-data-table__row:last-child>.mat-mdc-cell {
+    --border-color: #E9E9E9;
+    border-bottom: 1px solid var(--border-color);
+}
